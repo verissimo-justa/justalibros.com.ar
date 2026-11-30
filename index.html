@@ -936,11 +936,11 @@
                 width: 100%; /* Asegura que el header ocupe todo el ancho */
             }
             header h1 {
-                font-size: clamp(1.4rem, 6vw, 2rem);
+                font-size: clamp(1.8rem, 7.5vw, 2.4rem); /* Subimos el tamaño */
                 width: 100%;
-                justify-content: space-between; /* Manda el bloque izq a la izq, y relecturas a la der */
+                justify-content: space-between;
                 flex-wrap: nowrap;
-                gap: 0;
+                gap: 0.1em;
                 white-space: nowrap;
                 padding-left: 0; 
                 margin-left: 0;  
@@ -950,13 +950,12 @@
             header h1 .bloque-izquierda {
                 display: flex;
                 align-items: center;
-                gap: 0.28em; /* Mantiene el mismo espacio que tenían originalmente */
+                gap: 0.15em; /* Achicamos el espacio entre "justa", "libros" e icono */
             }
             header h1 .icono-reciclado {
-                width: 1em;
-                height: 1em;
-                margin-left: 0.1em;
-                margin-right: 0.1em;
+                width: 1.1em; /* Hacemos el icono un pelín más grande para que llene el espacio */
+                height: 1.1em;
+                margin: 0 0.2em; /* Le damos un mini respiro a los costados */
             }
             .precio { font-size: 1.25rem; }
             .btn-comprar {
