@@ -937,13 +937,20 @@
             }
             header h1 {
                 font-size: clamp(1.4rem, 6vw, 2rem);
-                width: 100%; /* Hace que el h1 ocupe todo el ancho del header */
-                justify-content: flex-start; /* Alinea el texto a la izquierda */
+                width: 100%;
+                justify-content: space-between; /* Manda el bloque izq a la izq, y relecturas a la der */
                 flex-wrap: nowrap;
-                gap: 0.25em;
+                gap: 0;
                 white-space: nowrap;
-                padding-left: 0;
-                margin-left: 0;
+                padding-left: 0; 
+                margin-left: 0;  
+            }
+            
+            /* NUEVA REGLA: Agrupa "justa libros" con su icono */
+            header h1 .bloque-izquierda {
+                display: flex;
+                align-items: center;
+                gap: 0.28em; /* Mantiene el mismo espacio que tenían originalmente */
             }
             header h1 .icono-reciclado {
                 width: 1em;
@@ -1057,9 +1064,11 @@
 
     <header>
         <h1>
-            <span class="marca">justa</span>
-            <span class="tagline">libros</span>
-            <img class="icono-reciclado" src="./img/reciclalib.svg" alt="" aria-hidden="true">
+            <span class="bloque-izquierda">
+                <span class="marca">justa</span>
+                <span class="tagline">libros</span>
+                <img class="icono-reciclado" src="./img/reciclalib.svg" alt="" aria-hidden="true">
+            </span>
             <span class="fila-2"><strong>re</strong>lecturas</span>
         </h1>
 
