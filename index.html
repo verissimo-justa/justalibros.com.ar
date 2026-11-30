@@ -928,47 +928,44 @@
 
         @media (max-width: 700px) {
             header {
-                display: block;
-                width: 100%;
-                margin: 30px 0 20px 0; /* ¡ACÁ ESTÁ EL AIRE DE ARRIBA! */
-                padding: 0;
+               display: block;
+               width: 100%;
+               margin: 30px 0 20px 0;
+               padding: 0;
             }
 
             header h1 {
-                font-size: clamp(1.6rem, 6vw, 2rem); /* Letra más grande para llenar el espacio */
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between; /* Mantiene los extremos alineados con las tarjetas */
-                flex-wrap: nowrap;
-                gap: 0;
-                margin: 0;
-                padding: 0;
-            }
+               /* Ajusta el tamaño de fuente al ancho de pantalla para llenar siempre el 100% */
+               font-size: clamp(1.35rem, 6.3vw, 2rem);
+               width: 100%;
+               display: flex;
+               align-items: center;
+               justify-content: space-between;
+               flex-wrap: nowrap;
+               /* Distancia proporcional a ~2 espacios entre los bloques */
+               gap: 0.6em; 
+               margin: 0;
+               padding: 0;
+           }
 
-            /* El bloque izquierdo ocupa la mitad */
-            header h1 .bloque-izquierda {
-                flex: 1;
-                display: flex;
-                align-items: center;
-                justify-content: flex-start;
-                gap: 0.25em;
-            }
+           header h1 .bloque-izquierda {
+               display: flex;
+               align-items: center;
+               gap: 0.25em;
+               white-space: nowrap;
+           }
 
-            /* El icono queda fijo en el medio, pero con un margen de seguridad */
-            header h1 .icono-reciclado {
-                flex: 0 0 auto;
-                width: 1.3em; 
-                height: 1.3em;
-                margin: 0 15px; /* SEPARACIÓN DEL ICONO: si querés más cerca, bajá este número */
-            }
+           header h1 .icono-reciclado {
+               flex: 0 0 auto;
+               width: 1.25em;
+               height: 1.25em;
+               margin: 0; /* El espaciado ahora lo controla el gap del h1 */
+           }
 
-            /* El bloque derecho ocupa la otra mitad y empuja a la derecha */
-            header h1 .fila-2 {
-                flex: 1;
-                text-align: right;
-                margin: 0;
-            }
+           header h1 .fila-2 {
+               white-space: nowrap;
+               margin: 0;
+           }
             
             /* ... acá sigue el resto de tu media query (precio, footer, etc.) ... */
             .precio { font-size: 1.25rem; }
