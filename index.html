@@ -936,26 +936,36 @@
                 width: 100%; /* Asegura que el header ocupe todo el ancho */
             }
             header h1 {
-                font-size: clamp(1.8rem, 7.5vw, 2.4rem); /* Subimos el tamaño */
+                font-size: clamp(1.8rem, 7.5vw, 2.4rem);
                 width: 100%;
-                justify-content: space-between;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start; /* Arranca desde la izquierda */
                 flex-wrap: nowrap;
-                gap: 0.1em;
+                gap: 0;
                 white-space: nowrap;
                 padding-left: 0; 
                 margin-left: 0;  
             }
-            
-            /* NUEVA REGLA: Agrupa "justa libros" con su icono */
+
+            /* Agrupa "justa libros" a la izquierda */
             header h1 .bloque-izquierda {
                 display: flex;
                 align-items: center;
-                gap: 0.15em; /* Achicamos el espacio entre "justa", "libros" e icono */
+                gap: 0.25em; /* Espacio entre "justa" y "libros" */
             }
+
+            /* El truco: margin auto empuja al icono al centro exacto */
             header h1 .icono-reciclado {
-                width: 1.1em; /* Hacemos el icono un pelín más grande para que llene el espacio */
-                height: 1.1em;
-                margin: 0 0.2em; /* Le damos un mini respiro a los costados */
+                width: 1.2em;
+                height: 1.2em;
+                margin: 0 auto; /* 'auto' a los costados lo centra */
+                flex-shrink: 0;
+            }
+
+            /* Empuja "relecturas" a la derecha */
+            header h1 .fila-2 {
+                margin-left: 0; 
             }
             .precio { font-size: 1.25rem; }
             .btn-comprar {
@@ -1066,8 +1076,8 @@
             <span class="bloque-izquierda">
                 <span class="marca">justa</span>
                 <span class="tagline">libros</span>
-                <img class="icono-reciclado" src="./img/reciclalib.svg" alt="" aria-hidden="true">
             </span>
+            <img class="icono-reciclado" src="./img/reciclalib.svg" alt="" aria-hidden="true">
             <span class="fila-2"><strong>re</strong>lecturas</span>
         </h1>
 
