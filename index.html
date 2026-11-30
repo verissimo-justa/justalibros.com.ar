@@ -936,32 +936,38 @@
                 width: 100%;
             }
             header h1 {
-                font-size: clamp(1.4rem, 5vw, 1.6rem); /* Un toque más grande para que se lea bien */
+                font-size: clamp(1.4rem, 6vw, 1.8rem); /* Escala con el ancho de pantalla */
                 width: 100%;
                 display: flex;
                 align-items: center;
-                justify-content: center; /* ¡ACÁ ESTÁ LA MAGIA! Centra todo el bloque */
+                justify-content: space-between; /* Distribuye a los extremos */
                 flex-wrap: nowrap;
-                gap: 0.7em; /* ESTE ES EL DOBLE ESPACIO que pediste entre palabras e icono */
-                padding: 0; 
-                margin: 0;  
+                gap: 0;
+                padding: 0; /* Sin padding para que toque los bordes de la caja (los 20px del body) */
+                margin: 0;
             }
 
-            /* Anulamos los bloques izquierdo y derecho para que el flex del h1 tome el control */
+            /* El bloque izquierdo se estira para ocupar su mitad */
             header h1 .bloque-izquierda {
+                flex: 1; 
                 display: flex;
                 align-items: center;
-                gap: 0.3em; /* El espacio entre "justa" y "libros" (un solo espacio) */
+                justify-content: flex-start; /* Mantiene "justa libros" a la izquierda */
+                gap: 0.25em;
             }
 
+            /* El icono se queda fijo en su tamaño, sin estirarse */
             header h1 .icono-reciclado {
-                width: 1.2em;
-                height: 1.2em;
-                margin: 0; /* Le sacamos cualquier margen extra */
-                flex-shrink: 0;
+                flex: 0 0 auto; 
+                width: 1.3em; /* Un pelín más grande para equilibrar */
+                height: 1.3em;
+                margin: 0 10px; /* Un pequeño respiro fijo a los costados del icono */
             }
 
+            /* El bloque derecho se estira igual que el izquierdo */
             header h1 .fila-2 {
+                flex: 1; 
+                text-align: right; /* Empuja "relecturas" a la derecha */
                 margin: 0; 
             }
             
