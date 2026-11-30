@@ -934,38 +934,37 @@
                padding: 0;
             }
 
-            header h1 {
-               /* Ajusta el tamaño de fuente al ancho de pantalla para llenar siempre el 100% */
-               font-size: clamp(1.35rem, 6.3vw, 2rem);
-               width: 100%;
-               display: flex;
-               align-items: center;
-               justify-content: space-between;
-               flex-wrap: nowrap;
-               /* Distancia proporcional a ~2 espacios entre los bloques */
-               gap: 0.4em; 
-               margin: 0;
-               padding: 0;
-           }
+        header h1 {
+            /* Subimos el vw para que el texto crezca hasta tocar los bordes */
+            font-size: clamp(1.4rem, 7.6vw, 2.2rem); 
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* Mantiene los 3 elementos pegados según el gap */
+            flex-wrap: nowrap;
+            gap: 0.55em; /* Distancia exacta de ~2 espacios */
+            margin: 0;
+            padding: 0;
+            }
 
-           header h1 .bloque-izquierda {
-               display: flex;
-               align-items: center;
-               gap: 0.25em;
-               white-space: nowrap;
-           }
+        header h1 .bloque-izquierda {
+            display: flex;
+            align-items: center;
+            gap: 0.25em;
+            white-space: nowrap;
+            }
 
-           header h1 .icono-reciclado {
-               flex: 0 0 auto;
-               width: 1.25em;
-               height: 1.25em;
-               margin: 0; /* El espaciado ahora lo controla el gap del h1 */
-           }
+        header h1 .icono-reciclado {
+            flex: 0 0 auto;
+            width: 1.2em;
+            height: 1.2em;
+            margin: 0;
+            }
 
-           header h1 .fila-2 {
-               white-space: nowrap;
-               margin: 0;
-           }
+        header h1 .fila-2 {
+            white-space: nowrap;
+            margin: 0;
+            }
             
             /* ... acá sigue el resto de tu media query (precio, footer, etc.) ... */
             .precio { font-size: 1.25rem; }
