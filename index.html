@@ -1559,7 +1559,7 @@
                     <div class="carrito-envio__opcion-texto">
                         <div class="carrito-envio__opcion-nombre">
                             <span>${esc(opcion.nombre)}</span>
-                            <span class="carrito-envio__opcion-costo">${opcion.costo === 0 ? 'Gratis' : formatearPrecioCarrito(opcion.costo)}</span>
+                            <span class="carrito-envio__opcion-costo">${opcion.id === 'retiro' ? 'Gratis' : ''}</span>
                         </div>
                         ${aclaracion}
                     </div>
