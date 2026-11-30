@@ -88,13 +88,19 @@
         }
         .skip-link:focus { left: 0; }
 
-            header {
-                width: auto;
-                max-width: 1200px;
-                margin: 40px auto 30px;
-                padding-left: 0;
-                padding-right: 0;
-            }
+        header {
+            width: 100%;             
+            max-width: 1200px;       
+            margin: 40px auto 30px;  /* ACÁ VA 'AUTO' */
+            padding: 0;              
+            box-sizing: border-box;  
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
         header h1 {
             flex: 1 1 auto;
             min-width: 0;
@@ -921,6 +927,13 @@
         }
 
         @media (max-width: 700px) {
+            header {
+                display: block; /* Mantiene el carrito abajo en celular */
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 0;
+            }
             header h1 {
                 font-size: clamp(1.4rem, 6vw, 2rem);
                 width: 100%;
@@ -928,6 +941,8 @@
                 flex-wrap: nowrap;
                 gap: 0.25em;
                 white-space: nowrap;
+                padding-left: 0; 
+                margin-left: 0;  
             }
             header h1 .icono-reciclado {
                 width: 1em;
@@ -1007,9 +1022,6 @@
                 box-shadow: 0 0 0 2px var(--azul-700);
                 top: -4px;
                 right: -4px;
-            }
-            header {
-                display: block;
             }
         }
 
