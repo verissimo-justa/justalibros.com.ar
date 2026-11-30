@@ -928,47 +928,49 @@
 
         @media (max-width: 700px) {
             header {
+                /* Aseguramos que el header ocupe el ancho de las tarjetas (respetando los 20px) */
+                width: 100%;
                 display: block;
-                margin-left: 0;
-                margin-right: 0;
-                padding-left: 0;
-                padding-right: 0;
-                width: 100%;
-            }
-            header h1 {
-                font-size: clamp(1.4rem, 6vw, 1.8rem); /* Escala con el ancho de pantalla */
-                width: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: space-between; /* Distribuye a los extremos */
-                flex-wrap: nowrap;
-                gap: 0;
-                padding: 0; /* Sin padding para que toque los bordes de la caja (los 20px del body) */
+                padding: 0;
                 margin: 0;
             }
 
-            /* El bloque izquierdo se estira para ocupar su mitad */
-            header h1 .bloque-izquierda {
-                flex: 1; 
+            header h1 {
+                /* Achicamos un pelín la letra para que entre todo bien */
+                font-size: clamp(1.3rem, 5vw, 1.6rem); 
+                
+                /* Centramos todo el contenido */
                 display: flex;
                 align-items: center;
-                justify-content: flex-start; /* Mantiene "justa libros" a la izquierda */
-                gap: 0.25em;
+                justify-content: center;
+                
+                /* ESTE ES EL TRUCO: 0.8em equivale a un espacio doble */
+                gap: 0.8em; 
+                
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                white-space: nowrap;
             }
 
-            /* El icono se queda fijo en su tamaño, sin estirarse */
+            /* El bloque izquierdo no se estira, solo mantiene su contenido */
+            header h1 .bloque-izquierda {
+                display: flex;
+                align-items: center;
+                gap: 0.3em; /* Un solo espacio entre "justa" y "libros" */
+            }
+
+            /* El icono mantiene su tamaño proporcional */
             header h1 .icono-reciclado {
-                flex: 0 0 auto; 
-                width: 1.3em; /* Un pelín más grande para equilibrar */
+                width: 1.3em; /* Un poco más grande para que luzca */
                 height: 1.3em;
-                margin: 0 10px; /* Un pequeño respiro fijo a los costados del icono */
+                margin: 0;
+                flex-shrink: 0;
             }
 
-            /* El bloque derecho se estira igual que el izquierdo */
+            /* El bloque derecho tampoco se estira */
             header h1 .fila-2 {
-                flex: 1; 
-                text-align: right; /* Empuja "relecturas" a la derecha */
-                margin: 0; 
+                margin: 0;
             }
             
             /* ... acá sigue el resto de tu media query (precio, footer, etc.) ... */
