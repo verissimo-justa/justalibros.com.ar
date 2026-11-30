@@ -933,40 +933,45 @@
                 margin-right: 0;
                 padding-left: 0;
                 padding-right: 0;
-                width: 100%; /* Asegura que el header ocupe todo el ancho */
+                width: 100%;
             }
             header h1 {
-                font-size: clamp(1.4rem, 5vw, 1.7rem); /* Mínimo más bajo, escala fluida */
+                font-size: clamp(1.2rem, 5vw, 1.5rem); /* Tamaño equilibrado */
                 width: 100%;
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
                 flex-wrap: nowrap;
-                gap: 0;
-                white-space: nowrap;
-                padding: 0 4px; /* Respiro a los costados */
-                margin-left: 0;
+                gap: 10px; /* Un pequeño espacio de seguridad */
+                padding: 0 5px; /* Respiro a los costados */
+                margin: 0;
             }
 
-            /* Agrupa "justa libros" a la izquierda */
+            /* 1. El bloque izquierdo ocupa la mitad del espacio */
             header h1 .bloque-izquierda {
+                flex: 1; /* ¡Esta es la magia! Ocupa el 50% */
                 display: flex;
                 align-items: center;
-                gap: 0.25em; /* Espacio entre "justa" y "libros" */
+                justify-content: flex-start;
+                gap: 0.25em;
             }
 
-            /* El truco: margin auto empuja al icono al centro exacto */
+            /* 2. El icono queda fijo en el centro */
             header h1 .icono-reciclado {
+                flex: 0 0 auto; /* No se estira */
                 width: 1.2em;
                 height: 1.2em;
-                margin: 0 auto; /* 'auto' a los costados lo centra */
-                flex-shrink: 0;
+                margin: 0; /* Le quitamos el 'auto' que lo descolocaba */
             }
 
-            /* Empuja "relecturas" a la derecha */
+            /* 3. La palabra relecturas ocupa la otra mitad y se alinea a la derecha */
             header h1 .fila-2 {
-                margin-left: 0; 
+                flex: 1; /* También ocupa el 50% */
+                text-align: right;
+                margin: 0; 
             }
+            
+            /* ... acá sigue el resto de tu media query (precio, footer, etc.) ... */
             .precio { font-size: 1.25rem; }
             .btn-comprar {
                 font-size: 1.1rem;
