@@ -928,48 +928,45 @@
 
         @media (max-width: 700px) {
             header {
-                /* Aseguramos que el header ocupe el ancho de las tarjetas (respetando los 20px) */
-                width: 100%;
                 display: block;
+                width: 100%;
+                margin: 30px 0 20px 0; /* ¡ACÁ ESTÁ EL AIRE DE ARRIBA! */
                 padding: 0;
-                margin: 0;
             }
 
             header h1 {
-                /* Achicamos un pelín la letra para que entre todo bien */
-                font-size: clamp(1.3rem, 5vw, 1.6rem); 
-                
-                /* Centramos todo el contenido */
+                font-size: clamp(1.6rem, 6vw, 2rem); /* Letra más grande para llenar el espacio */
+                width: 100%;
                 display: flex;
                 align-items: center;
-                justify-content: center;
-                
-                /* ESTE ES EL TRUCO: 0.8em equivale a un espacio doble */
-                gap: 0.8em; 
-                
-                width: 100%;
+                justify-content: space-between; /* Mantiene los extremos alineados con las tarjetas */
+                flex-wrap: nowrap;
+                gap: 0;
                 margin: 0;
                 padding: 0;
-                white-space: nowrap;
             }
 
-            /* El bloque izquierdo no se estira, solo mantiene su contenido */
+            /* El bloque izquierdo ocupa la mitad */
             header h1 .bloque-izquierda {
+                flex: 1;
                 display: flex;
                 align-items: center;
-                gap: 0.3em; /* Un solo espacio entre "justa" y "libros" */
+                justify-content: flex-start;
+                gap: 0.25em;
             }
 
-            /* El icono mantiene su tamaño proporcional */
+            /* El icono queda fijo en el medio, pero con un margen de seguridad */
             header h1 .icono-reciclado {
-                width: 1.3em; /* Un poco más grande para que luzca */
+                flex: 0 0 auto;
+                width: 1.3em; 
                 height: 1.3em;
-                margin: 0;
-                flex-shrink: 0;
+                margin: 0 15px; /* SEPARACIÓN DEL ICONO: si querés más cerca, bajá este número */
             }
 
-            /* El bloque derecho tampoco se estira */
+            /* El bloque derecho ocupa la otra mitad y empuja a la derecha */
             header h1 .fila-2 {
+                flex: 1;
+                text-align: right;
                 margin: 0;
             }
             
