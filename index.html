@@ -936,38 +936,32 @@
                 width: 100%;
             }
             header h1 {
-                font-size: clamp(1.2rem, 5vw, 1.5rem); /* Tamaño equilibrado */
+                font-size: clamp(1.4rem, 5vw, 1.6rem); /* Un toque más grande para que se lea bien */
                 width: 100%;
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
+                justify-content: center; /* ¡ACÁ ESTÁ LA MAGIA! Centra todo el bloque */
                 flex-wrap: nowrap;
-                gap: 10px; /* Un pequeño espacio de seguridad */
-                padding: 0 5px; /* Respiro a los costados */
-                margin: 0;
+                gap: 0.7em; /* ESTE ES EL DOBLE ESPACIO que pediste entre palabras e icono */
+                padding: 0; 
+                margin: 0;  
             }
 
-            /* 1. El bloque izquierdo ocupa la mitad del espacio */
+            /* Anulamos los bloques izquierdo y derecho para que el flex del h1 tome el control */
             header h1 .bloque-izquierda {
-                flex: 1; /* ¡Esta es la magia! Ocupa el 50% */
                 display: flex;
                 align-items: center;
-                justify-content: flex-start;
-                gap: 0.25em;
+                gap: 0.3em; /* El espacio entre "justa" y "libros" (un solo espacio) */
             }
 
-            /* 2. El icono queda fijo en el centro */
             header h1 .icono-reciclado {
-                flex: 0 0 auto; /* No se estira */
                 width: 1.2em;
                 height: 1.2em;
-                margin: 0; /* Le quitamos el 'auto' que lo descolocaba */
+                margin: 0; /* Le sacamos cualquier margen extra */
+                flex-shrink: 0;
             }
 
-            /* 3. La palabra relecturas ocupa la otra mitad y se alinea a la derecha */
             header h1 .fila-2 {
-                flex: 1; /* También ocupa el 50% */
-                text-align: right;
                 margin: 0; 
             }
             
