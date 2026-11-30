@@ -928,21 +928,22 @@
 
         @media (max-width: 700px) {
             header {
-                display: block; /* Mantiene el carrito abajo en celular */
+                display: block;
                 margin-left: 0;
                 margin-right: 0;
                 padding-left: 0;
                 padding-right: 0;
+                width: 100%; /* Asegura que el header ocupe todo el ancho */
             }
             header h1 {
                 font-size: clamp(1.4rem, 6vw, 2rem);
-                width: 100%;
-                justify-content: flex-start;
+                width: 100%; /* Hace que el h1 ocupe todo el ancho del header */
+                justify-content: flex-start; /* Alinea el texto a la izquierda */
                 flex-wrap: nowrap;
                 gap: 0.25em;
                 white-space: nowrap;
-                padding-left: 0; 
-                margin-left: 0;  
+                padding-left: 0;
+                margin-left: 0;
             }
             header h1 .icono-reciclado {
                 width: 1em;
