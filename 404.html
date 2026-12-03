@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada · justa libros</title>
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Favicons (asegurate de que las rutas sean correctas) -->
+    <link rel="icon" type="image/x-icon" href="./favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+    <link rel="apple-touch-icon" href="./favicon.png">
+
+    <style>
+        :root {
+            --fuente-principal: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            
+            --azul-900: #001121;
+            --azul-800: #001F3B;
+            --azul-700: #002D55;
+            --azul-600: #003B6F;
+            --azul-100: #F3F7FA;
+            
+            --color-fondo: var(--azul-100);
+            --color-texto: var(--azul-900);
+            --color-primario: var(--azul-800);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* Contenedor principal que centra todo */
+        .contenedor-404 {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Estilo del logo de Justa Libros */
+        .logo {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            color: var(--azul-600);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25em;
+            text-decoration: none;
+        }
+
+        .logo .marca { font-weight: 400; letter-spacing: -0.8px; }
+        .logo .tagline { font-weight: 200; }
+        .logo .icono { width: 1em; height: 1em; opacity: 0.5; margin: 0 0.1em; transform: translateY(0.1em); }
+        .logo .relecturas { font-weight: 200; }
+        .logo .relecturas strong { font-weight: 300; }
+
+        /* Número 404 grande y estilizado */
+        .codigo-error {
+            font-size: clamp(5rem, 20vw, 8rem);
+            font-weight: 700;
+            color: var(--azul-800);
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        /* Textos */
+        h1 {
+            font-size: clamp(1.4rem, 4vw, 1.8rem);
+            font-weight: 600;
+            color: var(--azul-700);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            color: var(--azul-600);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 450px;
+        }
+
+        /* Botón para volver */
+        .btn-volver {
+            background-color: var(--color-primario);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .btn-volver:hover {
+            background-color: var(--azul-600);
+            transform: translateY(-2px);
+        }
+
+        /* Footer minimalista */
+        .footer-min {
+            font-size: 0.85rem;
+            color: var(--azul-600);
+            opacity: 0.7;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 700px) {
+            .logo { margin-bottom: 30px; }
+            .contenedor-404 { padding: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-404">
+        <!-- Logo copiado del original -->
+        <a href="https://justalibros.com.ar/" class="logo" aria-label="Volver a Justa Libros">
+            <span class="marca">justa</span>
+            <span class="tagline">libros</span>
+            <img class="icono" src="./img/reciclalib.svg" alt="" aria-hidden="true">
+            <span class="relecturas"><strong>re</strong>lecturas</span>
+        </a>
+
+        <div class="codigo-error">404</div>
+        
+        <h1>Uy... parece que este libro no está en nuestros estantes.</h1>
+        
+        <p>Puede que lo hayamos vendido, que el enlace esté roto, o que te hayas perdido entre las páginas. Pero no te preocupes, todavía quedan muchas historias por descubrir.</p>
+
+        <a href="https://justalibros.com.ar/" class="btn-volver">Volver al catálogo</a>
+    </div>
+
+    <div class="footer-min">
+        © <span id="anio"></span> JUSTA · Todos los derechos reservados
+    </div>
+
+    <script>
+        document.getElementById('anio').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
