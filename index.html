@@ -2168,7 +2168,12 @@
             const copia = [...libros];
 
             if (!criterio) {
-                copia.sort((a, b) => cmp(numeroId(b.id), numeroId(a.id)));
+                // Orden aleatorio por defecto
+                const rnd = crearRandom(semillaAleatoria);
+                for (let i = copia.length - 1; i > 0; i--) {
+                    const j = Math.floor(rnd() * (i + 1));
+                    [copia[i], copia[j]] = [copia[j], copia[i]];
+                }
                 return copia;
             }
 
